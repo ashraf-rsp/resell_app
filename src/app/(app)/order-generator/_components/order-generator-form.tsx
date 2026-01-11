@@ -53,10 +53,12 @@ export default function OrderGeneratorForm() {
   });
 
   const { watch } = form;
-  const quantity = watch("quantity");
-  const adminPrice = watch("adminPrice");
-  const deliveryCharge = watch("deliveryCharge");
+  const watchedValues = watch();
+  const quantity = Number(watchedValues.quantity) || 0;
+  const adminPrice = Number(watchedValues.adminPrice) || 0;
+  const deliveryCharge = Number(watchedValues.deliveryCharge) || 0;
   const totalDue = quantity * adminPrice + deliveryCharge;
+
 
   function onSubmit(values: OrderFormValues) {
     const script = `
