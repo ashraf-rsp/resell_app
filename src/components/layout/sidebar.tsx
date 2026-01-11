@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
-import { SheetTitle } from '@/components/ui/sheet';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -45,7 +44,6 @@ export default function AppSidebar({ userRole }: AppSidebarProps) {
 
   return (
     <Sidebar>
-      <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2">
             <Package2 className="h-6 w-6 text-primary" />
