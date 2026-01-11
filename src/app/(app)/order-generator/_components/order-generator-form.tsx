@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from "react";
-import { Copy } from "lucide-react";
+import { Copy, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
@@ -52,7 +52,7 @@ export default function OrderGeneratorForm() {
     },
   });
 
-  const { watch } = form;
+  const { watch, getValues } = form;
   const watchedValues = watch();
   const quantity = Number(watchedValues.quantity) || 0;
   const adminPrice = Number(watchedValues.adminPrice) || 0;
@@ -85,6 +85,16 @@ ${values.other ? `Other Details: ${values.other}` : ""}
   const copyToClipboard = () => {
     navigator.clipboard.writeText(generatedScript).then(() => {
       toast({ title: "Copied to clipboard!" });
+    });
+  };
+
+  const sendToRecords = () => {
+    const values = getValues();
+    // Here you would typically send the data to a backend or state management
+    console.log("Sending to records:", values);
+    toast({
+      title: "Order Sent!",
+      description: `Order for ${values.customerName} has been sent to records.`,
     });
   };
 
@@ -157,7 +167,7 @@ ${values.other ? `Other Details: ${values.other}` : ""}
                     <FormItem>
                         <FormLabel>Quantity</FormLabel>
                         <FormControl>
-                        <Input type="number" {...field} />
+                        <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -170,7 +180,7 @@ ${values.other ? `Other Details: ${values.other}` : ""}
                     <FormItem>
                         <FormLabel>Admin Price</FormLabel>
                         <FormControl>
-                        <Input type="number" {...field} />
+                        <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))}/>
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -183,7 +193,7 @@ ${values.other ? `Other Details: ${values.other}` : ""}
                     <FormItem>
                         <FormLabel>Delivery Charge</FormLabel>
                         <FormControl>
-                        <Input type="number" {...field} />
+                        <Input type="number" {...field} onChange={e => field.onChange(Number(e.target.value))}/>
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -209,7 +219,19 @@ ${values.other ? `Other Details: ${values.other}` : ""}
                 )}
               />
 
-              <Button type="submit" className="w-full">Generate Script</Button>
+              <div className="flex gap-2">
+                <Button type="submit" className="flex-1">Generate Script</Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={sendToRecords}
+                  disabled={!generatedScript}
+                  className="flex-1"
+                >
+                  <Send className="mr-2 h-4 w-4" />
+                  Send to Records
+                </Button>
+              </div>
             </form>
           </Form>
         </CardContent>
