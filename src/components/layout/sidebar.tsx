@@ -28,8 +28,13 @@ const menuItems = [
 
 const adminItems = [{ href: '/admin/users', label: 'Users', icon: Users }];
 
-export default function AppSidebar() {
+type AppSidebarProps = {
+  userRole: string;
+};
+
+export default function AppSidebar({ userRole }: AppSidebarProps) {
   const pathname = usePathname();
+  const isAdmin = userRole === 'Admin';
 
   const isActive = (href: string) => {
     return pathname === href;
@@ -47,7 +52,7 @@ export default function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={isActive(item.href)}
                   tooltip={item.label}
@@ -62,26 +67,30 @@ export default function AppSidebar() {
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
-        <Separator className="my-4" />
-        <SidebarMenu>
-            <p className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Admin</p>
-          {adminItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
-                <SidebarMenuButton
-                  isActive={isActive(item.href)}
-                  tooltip={item.label}
-                  asChild
-                >
-                  <div>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </div>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
+        {isAdmin && (
+            <>
+                <Separator className="my-4" />
+                <SidebarMenu>
+                    <p className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Admin</p>
+                {adminItems.map((item) => (
+                    <SidebarMenuItem key={item.href}>
+                    <Link href={item.href}>
+                        <SidebarMenuButton
+                        isActive={isActive(item.href)}
+                        tooltip={item.label}
+                        asChild
+                        >
+                        <div>
+                            <item.icon />
+                            <span>{item.label}</span>
+                        </div>
+                        </SidebarMenuButton>
+                    </Link>
+                    </SidebarMenuItem>
+                ))}
+                </SidebarMenu>
+            </>
+        )}
       </SidebarContent>
       <SidebarFooter>
          <SidebarMenu>
@@ -92,7 +101,7 @@ export default function AppSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                 <Link href="/" passHref>
+                 <Link href="/">
                     <SidebarMenuButton tooltip="Logout" asChild>
                       <div>
                         <LogOut />
