@@ -116,9 +116,9 @@ export const columns: ColumnDef<SaleRecord>[] = [
     header: () => <div className="text-right">Total Due</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("totalDue"));
-      const formatted = new Intl.NumberFormat("en-US", {
+      const formatted = new Intl.NumberFormat("bn-BD", {
         style: "currency",
-        currency: "USD",
+        currency: "BDT",
       }).format(amount);
       return <div className="text-right font-medium">{formatted}</div>;
     },
@@ -128,9 +128,9 @@ export const columns: ColumnDef<SaleRecord>[] = [
     header: () => <div className="text-right">Profit</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("commission"));
-      const formatted = new Intl.NumberFormat("en-US", {
+      const formatted = new Intl.NumberFormat("bn-BD", {
         style: "currency",
-        currency: "USD",
+        currency: "BDT",
       }).format(amount);
       return <div className="text-right font-medium text-green-600">{formatted}</div>;
     },

@@ -100,8 +100,8 @@ export const users = [
 ];
 
 export const stats = [
-    { title: "Total Revenue", value: "$12,345", change: "+20.1% from last month", icon: "revenue" },
-    { title: "Total Profit", value: "$4,567", change: "+18.3% from last month", icon: "profit" },
+    { title: "Total Revenue", value: "৳12,345", change: "+20.1% from last month", icon: "revenue" },
+    { title: "Total Profit", value: "৳4,567", change: "+18.3% from last month", icon: "profit" },
     { title: "Sales", value: "+890", change: "+15.5% from last month", icon: "sales" },
     { title: "New Customers", value: "+52", change: "+5% from last month", icon: "customers" },
 ];
@@ -134,9 +134,9 @@ export type RecentSale = {
 };
 
 export const recentSales: RecentSale[] = [
-    { id: "1", name: "Olivia Martin", email: "olivia.martin@email.com", amount: "+$1,999.00" },
-    { id: "2", name: "Jackson Lee", email: "jackson.lee@email.com", amount: "+$39.00" },
-    { id: "3", name: "Isabella Nguyen", email: "isabella.nguyen@email.com", amount: "+$299.00" },
-    { id: "4", name: "William Kim", email: "will@email.com", amount: "+$99.00" },
-    { id: "5", name: "Sofia Davis", email: "sofia.davis@email.com", amount: "+$39.00" },
+    { id: "1", name: "Olivia Martin", email: "olivia.martin@email.com", amount: "+৳1,999.00" },
+    { id: "2", name: "Jackson Lee", email: "jackson.lee@email.com", amount: "+৳39.00" },
+    { id: "3", name: "Isabella Nguyen", email: "isabella.nguyen@email.com", amount: "+৳299.00" },
+    { id: "4", name: "William Kim", email: "will@email.com", amount: "+৳99.00" },
+    { id: "5", name: "Sofia Davis", email: "sofia.davis@email.com", amount: "+৳39.00" },
 ];

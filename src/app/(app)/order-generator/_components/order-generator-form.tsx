@@ -202,7 +202,7 @@ ${values.other ? `Other Details: ${values.other}` : ""}
               </div>
 
                <div className="p-4 bg-muted rounded-md text-lg font-bold">
-                    Total Due: ${isNaN(totalDue) ? '0.00' : totalDue.toFixed(2)}
+                    Total Due: ৳{isNaN(totalDue) ? '0.00' : totalDue.toFixed(2)}
                </div>
 
               <FormField
