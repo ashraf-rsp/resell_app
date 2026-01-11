@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,6 +25,7 @@ const formSchema = z.object({
   customerName: z.string().min(2, "Customer name is required."),
   phoneNumber: z.string().min(1, "Phone number is required."),
   address: z.string().min(1, "Address is required."),
+  sellerId: z.string().min(1, "Seller ID is required."),
   quantity: z.coerce.number().min(1, "Quantity must be at least 1."),
   adminPrice: z.coerce.number().min(0, "Price must be a positive number."),
   deliveryCharge: z.coerce.number().min(0, "Charge must be a positive number."),
@@ -42,6 +44,7 @@ export default function OrderGeneratorForm() {
       customerName: "",
       phoneNumber: "",
       address: "",
+      sellerId: "",
       quantity: 1,
       adminPrice: 0,
       deliveryCharge: 0,
@@ -62,6 +65,7 @@ New Order Details:
 Customer Name: ${values.customerName}
 Phone Number: ${values.phoneNumber}
 Address: ${values.address}
+Seller ID: ${values.sellerId}
 ------------------
 Product Details:
 Quantity: ${values.quantity}
@@ -125,6 +129,19 @@ ${values.other ? `Other Details: ${values.other}` : ""}
                     <FormLabel>Address</FormLabel>
                     <FormControl>
                       <Textarea placeholder="e.g. 123 Main St, Anytown, USA" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="sellerId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Seller ID</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. SELLER-001" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
