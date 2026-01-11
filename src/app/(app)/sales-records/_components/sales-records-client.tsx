@@ -18,6 +18,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -107,7 +108,7 @@ export const columns: ColumnDef<SaleRecord>[] = [
     accessorKey: "date",
     header: "Date",
     cell: ({ row }) => (
-      <div>{new Date(row.getValue("date")).toLocaleDateString()}</div>
+      <div>{format(new Date(row.getValue("date")), "MM/dd/yyyy")}</div>
     ),
   },
   {

@@ -13,7 +13,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 160,
     sellerId: "SELLER-001",
     commission: 25,
-    date: "2023-10-26",
+    date: "2023-10-26T10:00:00Z",
     status: "Completed",
   },
   {
@@ -28,7 +28,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 175,
     sellerId: "SELLER-002",
     commission: 30,
-    date: "2023-10-25",
+    date: "2023-10-25T11:30:00Z",
     status: "Completed",
   },
   {
@@ -43,7 +43,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 200,
     sellerId: "SELLER-001",
     commission: 40,
-    date: "2023-10-24",
+    date: "2023-10-24T14:00:00Z",
     status: "Pending",
   },
   {
@@ -58,7 +58,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 170,
     sellerId: "SELLER-003",
     commission: 20,
-    date: "2023-10-23",
+    date: "2023-10-23T09:00:00Z",
     status: "Cancelled",
   },
     {
@@ -73,7 +73,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 325,
     sellerId: "SELLER-001",
     commission: 50,
-    date: "2023-10-22",
+    date: "2023-10-22T16:45:00Z",
     status: "Completed",
   },
   {
@@ -88,7 +88,7 @@ export const salesRecords: SaleRecord[] = [
     totalDue: 280,
     sellerId: "SELLER-002",
     commission: 50,
-    date: "2023-10-21",
+    date: "2023-10-21T18:00:00Z",
     status: "Pending",
   },
 ];
