@@ -12,8 +12,6 @@ import {
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
-  FileText,
-  ScanText,
   Database,
   Users,
   Settings,
@@ -25,8 +23,6 @@ import { Separator } from '@/components/ui/separator';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/order-generator', label: 'Order Generator', icon: FileText },
-  { href: '/script-interpreter', label: 'Script Interpreter', icon: ScanText },
   { href: '/sales-records', label: 'Sales Records', icon: Database },
 ];
 

@@ -1,15 +1,8 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
-import {
-  Bell,
-  Home,
-  Package2,
-  Search,
-  Users,
-} from "lucide-radix";
 
-import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,13 +13,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -34,7 +20,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -42,8 +27,6 @@ import { placeholderImages } from "@/lib/placeholder-images";
 
 const breadcrumbNameMap: { [key: string]: string } = {
     '/dashboard': 'Dashboard',
-    '/order-generator': 'Order Generator',
-    '/script-interpreter': 'Script Interpreter',
     '/sales-records': 'Sales Records',
     '/admin': 'Admin',
     '/admin/users': 'Users',
