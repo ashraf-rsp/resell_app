@@ -153,6 +153,13 @@ export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
     React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
 
+  const [isClient, setIsClient] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+
   const table = useReactTable({
     data,
     columns,
@@ -171,6 +178,10 @@ export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
       rowSelection,
     },
   });
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="w-full">
