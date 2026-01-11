@@ -34,13 +34,19 @@ const breadcrumbNameMap: { [key: string]: string } = {
 
 function generateBreadcrumbs(pathname: string) {
     const pathSegments = pathname.split('/').filter(Boolean);
+    
     const breadcrumbs = pathSegments.map((segment, index) => {
         const href = '/' + pathSegments.slice(0, index + 1).join('/');
         const name = breadcrumbNameMap[href] ?? segment.charAt(0).toUpperCase() + segment.slice(1);
         const isLast = index === pathSegments.length - 1;
         return { href, name, isLast };
     });
-    return [{ href: '/dashboard', name: 'Dashboard', isLast: pathSegments.length === 0 }, ...breadcrumbs];
+
+    if (pathname === '/dashboard' || pathname === '/') {
+        return [{ href: '/dashboard', name: 'Dashboard', isLast: true }];
+    }
+    
+    return [{ href: '/dashboard', name: 'Dashboard', isLast: false }, ...breadcrumbs];
 }
 
 export default function AppHeader() {
@@ -55,7 +61,7 @@ export default function AppHeader() {
          <Breadcrumb className="hidden md:flex">
             <BreadcrumbList>
                 {breadcrumbs.map((crumb, index) => (
-                    <React.Fragment key={crumb.href}>
+                    <React.Fragment key={`${crumb.href}-${index}`}>
                         <BreadcrumbItem>
                             {crumb.isLast ? (
                                 <BreadcrumbPage className="font-headline">{crumb.name}</BreadcrumbPage>
