@@ -17,6 +17,7 @@ import {
   Settings,
   LogOut,
   Package2,
+  FileText,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
@@ -24,6 +25,7 @@ import { Separator } from '@/components/ui/separator';
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/sales-records', label: 'Sales Records', icon: Database },
+  { href: '/order-generator', label: 'Order Generator', icon: FileText },
 ];
 
 const adminItems = [{ href: '/admin/users', label: 'Users', icon: Users }];
