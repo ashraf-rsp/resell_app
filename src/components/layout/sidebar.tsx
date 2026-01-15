@@ -45,10 +45,12 @@ export default function AppSidebar({ userRole }: AppSidebarProps) {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
-            <Package2 className="h-6 w-6 text-primary" />
-            <h2 className="text-lg font-semibold font-headline tracking-tight">Resell Ease</h2>
-        </div>
+        <Link href="/dashboard" className="cursor-pointer">
+          <div className="flex items-center gap-2 p-2">
+              <Package2 className="h-6 w-6 text-primary" />
+              <h2 className="text-lg font-semibold font-headline tracking-tight">Resell Ease</h2>
+          </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent className="flex-grow">
         <SidebarMenu>
