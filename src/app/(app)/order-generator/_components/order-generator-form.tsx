@@ -25,7 +25,7 @@ const formSchema = z.object({
   customerName: z.string().min(2, "Customer name is required."),
   phoneNumber: z.string().min(1, "Phone number is required."),
   address: z.string().min(1, "Address is required."),
-  sellerId: z.string().min(1, "Seller ID is required."),
+  userId: z.string().min(1, "User ID is required."),
   quantity: z.coerce.number().min(1, "Quantity must be at least 1."),
   adminPrice: z.coerce.number().min(0, "Price must be a positive number."),
   deliveryCharge: z.coerce.number().min(0, "Charge must be a positive number."),
@@ -44,7 +44,7 @@ export default function OrderGeneratorForm() {
       customerName: "",
       phoneNumber: "",
       address: "",
-      sellerId: "",
+      userId: "",
       quantity: 1,
       adminPrice: 0,
       deliveryCharge: 0,
@@ -67,7 +67,7 @@ New Order Details:
 Customer Name: ${values.customerName}
 Phone Number: ${values.phoneNumber}
 Address: ${values.address}
-Seller ID: ${values.sellerId}
+User ID: ${values.userId}
 ------------------
 Product Details:
 Quantity: ${values.quantity}
@@ -148,7 +148,7 @@ ${values.other ? `Other Details: ${values.other}` : ""}
               />
                <FormField
                 control={form.control}
-                name="sellerId"
+                name="userId"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Seller ID</FormLabel>

@@ -41,6 +41,9 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PlusCircle } from "lucide-react";
 import type { SaleRecord } from "@/types";
+import { collection, query, where, getDocs, addDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { useAuth } from '@/hooks/use-auth';
 
 const ActionsCell = ({ row }: { row: any }) => {
   const sale = row.original;
@@ -142,26 +145,87 @@ export const columns: ColumnDef<SaleRecord>[] = [
   },
 ];
 
-type SalesRecordsClientProps = {
-  data: SaleRecord[];
-};
+export default function SalesRecordsClient() { // No longer accepts data prop
+  const { user, loading: authLoading } = useAuth();
+  const [salesRecords, setSalesRecords] = React.useState<SaleRecord[]>([]);
+  const [loadingSales, setLoadingSales] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
 
-export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
 
-  const [isClient, setIsClient] = React.useState(false)
+  const fetchSalesRecords = React.useCallback(async () => {
+    if (!user) {
+      setLoadingSales(false);
+      return;
+    }
+    console.log("Fetching sales records for UID:", user.uid);
+
+    setLoadingSales(true);
+    setError(null);
+    try {
+      const q = query(collection(db, 'sales'), where('userId', '==', user.uid));
+      const querySnapshot = await getDocs(q);
+      const records: SaleRecord[] = querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data() as Omit<SaleRecord, 'id'>,
+        date: (doc.data().date?.toDate ? doc.data().date.toDate() : new Date()).toISOString(), // Convert Firestore Timestamp to string
+      }));
+      setSalesRecords(records);
+    } catch (err) {
+      console.error("Error fetching sales records:", err);
+      setError("Failed to fetch sales records.");
+    } finally {
+      setLoadingSales(false);
+    }
+  }, [user]);
 
   React.useEffect(() => {
-    setIsClient(true)
-  }, [])
+    if (!authLoading) {
+      fetchSalesRecords();
+    }
+  }, [authLoading, fetchSalesRecords]);
+
+  const handleAddRecord = async () => {
+    if (!user) {
+      setError("You must be logged in to add a sales record.");
+      return;
+    }
+    setLoadingSales(true);
+    setError(null);
+    try {
+      // Placeholder for a new sales record. In a real app, this would come from a form.
+      const newRecord: Omit<SaleRecord, 'id'> = {
+        orderNumber: `ORD-${Date.now()}`,
+        customerName: 'New Customer',
+        status: 'Pending',
+        address: '123 Main St',
+        phoneNumber: '555-123-4567',
+        quantity: 1,
+        adminPrice: 10.00,
+        deliveryCharge: 5.00,
+        date: serverTimestamp() as any, // Use serverTimestamp for consistency
+        totalDue: Math.random() * 1000 + 100,
+        commission: Math.random() * 50 + 10,
+        userId: user.uid,
+      };
+      await addDoc(collection(db, 'sales'), newRecord);
+      alert('Sales record added successfully!');
+      fetchSalesRecords(); // Re-fetch records to update the list
+    } catch (err) {
+      console.error("Error adding sales record:", err);
+      setError("Failed to add sales record.");
+    } finally {
+      setLoadingSales(false);
+    }
+  };
 
 
   const table = useReactTable({
-    data,
+    data: salesRecords,
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
@@ -179,9 +243,20 @@ export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
     },
   });
 
-  if (!isClient) {
-    return null;
+  if (authLoading || loadingSales) {
+    return <div className="w-full text-center py-8">Loading sales data...</div>;
   }
+
+  if (error) {
+    return <div className="w-full text-center py-8 text-red-500">{error}</div>;
+  }
+
+  if (!user) {
+    return <div className="w-full text-center py-8 text-red-500">Please log in to view sales records.</div>;
+  }
+
+  console.log("SalesRecordsClient: user", user);
+  console.log("SalesRecordsClient: error", error);
 
   return (
     <div className="w-full">
@@ -196,8 +271,8 @@ export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
           }
           className="max-w-sm"
         />
-        <div className="ml-auto flex items-center gap-2">
-            <Button>
+        <div className="ml-auto flex items-center gap-2 bg-yellow-200"> {/* Added temporary background */}
+            <Button onClick={handleAddRecord}>
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Add New Record
             </Button>
@@ -255,7 +330,7 @@ export default function SalesRecordsClient({ data }: SalesRecordsClientProps) {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredRowModel().rows.length} of {data.length} row(s).
+          {table.getFilteredRowModel().rows.length} of {salesRecords.length} row(s).
         </div>
         <div className="space-x-2">
           <Button

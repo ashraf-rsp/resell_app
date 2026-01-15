@@ -8,7 +8,7 @@ export type SaleRecord = {
   adminPrice: number;
   deliveryCharge: number;
   totalDue: number;
-  sellerId: string;
+  userId: string;
   commission: number; // This is reseller profit
   other?: string;
   date: string; // ISO string for simplicity
